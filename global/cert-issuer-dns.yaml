@@ -15,6 +15,7 @@ spec:
   acme:
     email: mochi@shyim.de
     server: https://acme-v02.api.letsencrypt.org/directory
+    profile: tlsserver
     privateKeySecretRef:
       name: letsencrypt-dns
     solvers:

@@ -11,6 +11,10 @@ metadata:
   namespace: default
 spec:
   secretName: wildcard-fos-gg-tls
+  privateKey:
+    algorithm: ECDSA
+    size: 384
+    rotationPolicy: Always
   dnsNames:
     - "*.fos.gg"
   issuerRef:
@@ -25,6 +29,10 @@ metadata:
   namespace: default
 spec:
   secretName: wildcard-staging-fos-gg-tls
+  privateKey:
+    algorithm: ECDSA
+    size: 384
+    rotationPolicy: Always
   dnsNames:
     - "*.staging.fos.gg"
   issuerRef:
