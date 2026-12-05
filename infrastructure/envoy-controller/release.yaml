@@ -13,8 +13,10 @@ spec:
     name: envoy-gateway
     namespace: flux-system
   install:
+    crds: CreateReplace
     remediation:
       retries: 3
   upgrade:
+    crds: CreateReplace
     remediation:
       retries: 3

@@ -9,8 +9,8 @@ nodes serve ingress (see "Ingress topology" below).
 
 | Thing | Where | Notes |
 |---|---|---|
-| Envoy Gateway | helm release `eg`, ns `envoy-gateway-system` | chart `gateway-helm-v1.8.0` |
-| Gateway API CRDs | installed by the Envoy Gateway chart | v1.5.1, experimental channel |
+| Envoy Gateway | helm release `eg`, ns `envoy-gateway-system` | chart `gateway-helm-v1.10.0` |
+| Gateway API CRDs | installed by the Envoy Gateway chart | v1.6.1, experimental channel |
 | cert-manager | helm release `cert-manager`, ns `cert-manager` | chart `v1.20.0`, Gateway API enabled |
 | Datadog Operator | helm release `datadog-operator`, ns `datadog-operator` | manages `DatadogAgent` CRs |
 | GatewayClass `eg` + EnvoyProxy `dual-stack` | `gateway-class.yaml` | dual-stack listener config |
@@ -78,7 +78,7 @@ disable-network-policy: true # disabled kube-router (see IPv6 note below)
 
 ```bash
 # 1. Envoy Gateway (installs Gateway API CRDs)
-helm install eg oci://docker.io/envoyproxy/gateway-helm --version v1.8.0 \
+helm install eg oci://docker.io/envoyproxy/gateway-helm --version v1.10.0 \
   -n envoy-gateway-system --create-namespace
 
 # 2. cert-manager with Gateway API support
