@@ -41,6 +41,8 @@ creates ordered Flux `Kustomization` objects:
 11. `app-swdemo` applies the Shopware demo app from `swdemo/`.
 12. `app-shopmon-staging` applies the Shopmon staging app, Redis, CNPG database
     custom resources, backups, secrets, and routes from `shopmon-staging/`.
+13. `app-wakapi` serves `time.fos.gg` from `apps/wakapi/` using MariaDB
+    in the same namespace and the SES SMTP endpoint.
 
 All current cluster controllers, global config, and apps are now reconciled by
 Flux from `clusters/mochi/sync.yaml`.
@@ -59,6 +61,36 @@ controllers/apps become healthy:
   `datadogagent.yaml`.
 - `shopmon-staging/op-token`, `sitespeed/op-token`, and `swdemo/op-token` for
   the 1Password SDK SecretStores.
+- `wakapi/op-token` with a `token` key for the Shopmon vault. The `Wakapi`
+  item needs fields named `WAKAPI_MAIL_SMTP_USER`
+  and `WAKAPI_MAIL_SMTP_PASS` from the Compose environment.
+
+## Wakapi MariaDB
+
+The single MariaDB instance in `wakapi` uses a 20 GiB node-local claim on
+the storage node. The internal endpoint is `mariadb.wakapi.svc.cluster.local:3306`.
+The database and application user are both `wakapi`. Root is local only.
+
+Two independently generated Kubernetes Secrets are provisioned outside Git
+before first startup. Keep a secure backup of `mariadb-root` (key
+`MARIADB_ROOT_PASSWORD`) and `mariadb-wakapi` (key `WAKAPI_DB_PASSWORD`).
+Changing these Secrets alone does not rotate passwords on an existing volume.
+Deleting the namespace or PVC can destroy the database.
+
+## Wakapi cutover
+
+Wakapi uses its MySQL driver to connect to MariaDB. Preserve the existing
+empty password salt. Keep the old Compose instance stopped and retain the
+Aiven source until the import, login and heartbeat ingestion are verified.
+Configure and test off-node backups before retiring Aiven.
+Test the Gateway before switching DNS.
+
+```bash
+kubectl -n wakapi get externalsecret,httproute
+kubectl -n wakapi rollout status deployment/wakapi
+GATEWAY_IP=$(kubectl -n default get gateway eg -o jsonpath='{.status.addresses[0].value}')
+curl --fail --resolve "time.fos.gg:443:${GATEWAY_IP}" https://time.fos.gg/api/health
+```
 
 ## Local validation
 
@@ -75,6 +107,7 @@ kustomize build infrastructure/lavinmq-controller
 kustomize build global
 kustomize build sitespeed
 kustomize build swdemo
+kustomize build apps/wakapi
 kustomize build shopmon-staging
 ```
 
@@ -110,6 +143,7 @@ flux reconcile kustomization lavinmq-controller --with-source
 flux reconcile kustomization global-config --with-source
 flux reconcile kustomization app-sitespeed --with-source
 flux reconcile kustomization app-swdemo --with-source
+flux reconcile kustomization app-wakapi --with-source
 flux reconcile kustomization app-shopmon-staging --with-source
 ```
 
