@@ -13,6 +13,10 @@ metadata:
 spec:
   instances: 1
   imageName: ghcr.io/cloudnative-pg/postgresql:18.4
+  # Skip waiting for clients to disconnect when a Postgres pod is stopped. The
+  # app holds long-lived connections, so the old default (180s) only prolonged
+  # the time new connections were refused. 0 is the default since CNPG 1.31.
+  smartShutdownTimeout: 0
 
   # Pin to the storage node. This Cluster uses the default `local-path`
   # StorageClass, whose PVs are node-local hostPath. On a multi-node cluster a
