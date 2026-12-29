@@ -1,6 +1,6 @@
 ---
 # Scans GHCR for available tags of the swdemo Shopware demo image.
-apiVersion: image.toolkit.fluxcd.io/v1beta2
+apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageRepository
 metadata:
   name: swdemo-shopware
@@ -11,7 +11,7 @@ spec:
 ---
 # Selects the newest 6.7.x patch release. Stays on the 6.7 minor; a move to
 # 6.8 would be an intentional bump to this range.
-apiVersion: image.toolkit.fluxcd.io/v1beta2
+apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImagePolicy
 metadata:
   name: swdemo-shopware
@@ -24,7 +24,7 @@ spec:
       range: ">=6.7.0 <6.8.0"
 ---
 # Scans GHCR for available tags of the sitespeed API image.
-apiVersion: image.toolkit.fluxcd.io/v1beta2
+apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageRepository
 metadata:
   name: sitespeed-api
@@ -36,7 +36,7 @@ spec:
 # Selects the newest 0.1.x patch release. Pre-1.0, so each 0.x minor may carry
 # breaking changes; moving to 0.2 is an intentional bump to this range rather
 # than an automatic registry-driven push to main.
-apiVersion: image.toolkit.fluxcd.io/v1beta2
+apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImagePolicy
 metadata:
   name: sitespeed-api
@@ -50,7 +50,7 @@ spec:
 ---
 # Scans GHCR for available tags of the shopmon app image. Shared by the
 # staging and production policies below.
-apiVersion: image.toolkit.fluxcd.io/v1beta2
+apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageRepository
 metadata:
   name: shopmon
@@ -62,7 +62,7 @@ spec:
 # Staging tracks the newest main build. CI tags every push to main as
 # main-<unix-timestamp>-<sha>; the embedded timestamp is extracted and sorted
 # numerically so the most recent build always wins. Auto-deploys on merge.
-apiVersion: image.toolkit.fluxcd.io/v1beta2
+apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImagePolicy
 metadata:
   name: shopmon-staging
@@ -80,7 +80,7 @@ spec:
 # Production tracks tagged releases. Cutting a git tag vX.Y.Z on the shopmon
 # repo builds a release-X.Y.Z image; the semver range selects it. Promotion is
 # a deliberate release, not an automatic registry-driven push.
-apiVersion: image.toolkit.fluxcd.io/v1beta2
+apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImagePolicy
 metadata:
   name: shopmon-production
@@ -98,7 +98,7 @@ spec:
 # Writes image tag bumps back to main. Targets all files carrying an
 # $imagepolicy marker (swdemo/deployment.yaml, sitespeed/deployment.yaml,
 # apps/shopmon/{staging,production}/kustomization.yaml).
-apiVersion: image.toolkit.fluxcd.io/v1beta2
+apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageUpdateAutomation
 metadata:
   name: flux-system
