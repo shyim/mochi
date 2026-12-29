@@ -20,12 +20,17 @@ spec:
       enabled: true
     otelCollector:
       enabled: true
+      # The operator always publishes these as host ports. Bind them to loopback
+      # so they are not reachable from the internet; apps use the node-local
+      # Service datadog-agent.default.svc.cluster.local instead.
       ports:
       - containerPort: 4317
+        hostIP: 127.0.0.1
         hostPort: 4317
         name: otel-grpc
         protocol: TCP
       - containerPort: 4318
+        hostIP: 127.0.0.1
         hostPort: 4318
         name: otel-http
         protocol: TCP
