@@ -41,6 +41,9 @@ creates ordered Flux `Kustomization` objects:
     custom resources, backups, secrets, and routes from `shopmon-staging/`.
 12. `app-wakapi` serves `time.fos.gg` from `apps/wakapi/` using MariaDB
     in the same namespace and the SES SMTP endpoint.
+13. `system-upgrade-controller` installs Rancher's upgrade controller, and
+    `k3s-upgrade` holds the pinned k3s version for all nodes. Bump `version` in
+    both plans in `infrastructure/k3s-upgrade/plans.yaml` to upgrade k3s.
 
 All current cluster controllers, global config, and apps are now reconciled by
 Flux from `clusters/mochi/sync.yaml`.

@@ -1,0 +1,45 @@
+# k3s version of the cluster nodes, rolled out by system-upgrade-controller.
+#
+# To upgrade, change `version` in BOTH plans and push. The server (mochi) is
+# upgraded first; the agent plan waits for it. Go one minor version at a time
+# and back up /var/lib/rancher/k3s/server on mochi first.
+#
+# Nodes are cordoned, not drained: containers keep running while k3s restarts,
+# and Postgres is pinned to mochi by node-local volumes, so a drain would hang.
+apiVersion: upgrade.cattle.io/v1
+kind: Plan
+metadata:
+  name: server-plan
+  namespace: system-upgrade
+spec:
+  concurrency: 1
+  cordon: true
+  version: v1.36.8+k3s1
+  nodeSelector:
+    matchExpressions:
+      - key: node-role.kubernetes.io/control-plane
+        operator: In
+        values: ["true"]
+  serviceAccountName: system-upgrade
+  upgrade:
+    image: rancher/k3s-upgrade
+---
+apiVersion: upgrade.cattle.io/v1
+kind: Plan
+metadata:
+  name: agent-plan
+  namespace: system-upgrade
+spec:
+  concurrency: 1
+  cordon: true
+  version: v1.36.8+k3s1
+  nodeSelector:
+    matchExpressions:
+      - key: node-role.kubernetes.io/control-plane
+        operator: DoesNotExist
+  serviceAccountName: system-upgrade
+  prepare:
+    image: rancher/k3s-upgrade
+    args: ["prepare", "server-plan"]
+  upgrade:
+    image: rancher/k3s-upgrade
