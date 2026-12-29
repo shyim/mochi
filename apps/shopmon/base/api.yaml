@@ -34,12 +34,9 @@ spec:
             - secretRef:
                 name: shopmon
           env:
-            - name: HOST_IP
-              valueFrom:
-                fieldRef:
-                  fieldPath: status.hostIP
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
-              value: "http://$(HOST_IP):4318"
+              # Node-local Service: always reaches the agent on the same node.
+              value: "http://datadog-agent.default.svc.cluster.local:4318"
           livenessProbe:
             httpGet:
               path: /healthz
@@ -68,12 +65,9 @@ spec:
             - secretRef:
                 name: shopmon
           env:
-            - name: HOST_IP
-              valueFrom:
-                fieldRef:
-                  fieldPath: status.hostIP
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
-              value: "http://$(HOST_IP):4318"
+              # Node-local Service: always reaches the agent on the same node.
+              value: "http://datadog-agent.default.svc.cluster.local:4318"
           resources:
             requests:
               memory: "128Mi"
