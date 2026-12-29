@@ -14,6 +14,17 @@ spec:
         app: sitespeed-api
     spec:
       serviceAccountName: sitespeed-api
+      # Prefer the compute node (docs/nodes.md) to keep load off the database
+      # node, but allow falling back to it when the compute node is down.
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: topology.fos.gg/role
+                    operator: In
+                    values: ["compute"]
       containers:
         - name: api
           image: ghcr.io/shyim/sitespeed.io-api:0.1.8 # {"$imagepolicy": "flux-system:sitespeed-api"}
