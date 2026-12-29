@@ -83,7 +83,7 @@ helm install eg oci://docker.io/envoyproxy/gateway-helm --version v1.10.0 \
 
 # 2. cert-manager with Gateway API support
 helm upgrade --install cert-manager \
-  oci://quay.io/jetstack/charts/cert-manager --version v1.20.0 \
+  oci://quay.io/jetstack/charts/cert-manager --version v1.21.4 \
   -n cert-manager --create-namespace -f global/cert-manager-values.yaml
 
 # 3. Cluster-level gateway objects
