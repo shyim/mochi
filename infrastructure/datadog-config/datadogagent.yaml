@@ -9,6 +9,11 @@ spec:
       mutateUnlabelled: false
     clusterChecks:
       enabled: true
+    # Newer operators enable the Agent Data Plane (a separate DogStatsD process)
+    # and service discovery (a privileged system-probe container) by default.
+    # Neither is used here, so keep them off.
+    dataPlane:
+      enabled: false
     logCollection:
       enabled: true
     orchestratorExplorer:
@@ -24,6 +29,8 @@ spec:
         hostPort: 4318
         name: otel-http
         protocol: TCP
+    serviceDiscovery:
+      enabled: false
   global:
     clusterName: mochi
     credentials:
