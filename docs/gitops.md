@@ -29,19 +29,17 @@ creates ordered Flux `Kustomization` objects:
    `cnpg` in `cnpg-system`.
 5. `cert-manager-controller` adopts/manages the existing cert-manager Helm
    release `cert-manager` in `cert-manager`.
-6. `barman-controller` installs/manages the CNPG Barman Cloud plugin Helm
-   release `plugin-barman-cloud` in `cnpg-system`.
-7. `external-secrets-controller` adopts/upgrades the External Secrets Operator
+6. `external-secrets-controller` adopts/upgrades the External Secrets Operator
    Helm release `external-secrets` in `external-secrets`.
-8. `lavinmq-controller` installs/manages the LavinMQ Operator manifests in
+7. `lavinmq-controller` installs/manages the LavinMQ Operator manifests in
    `lavinmq-operator-system`.
-9. `global-config` applies cluster-wide Gateway API and cert-manager resources
+8. `global-config` applies cluster-wide Gateway API and cert-manager resources
    from `global/`.
-10. `app-sitespeed` applies the Sitespeed API app from `sitespeed/`.
-11. `app-swdemo` applies the Shopware demo app from `swdemo/`.
-12. `app-shopmon-staging` applies the Shopmon staging app, Redis, CNPG database
+9. `app-sitespeed` applies the Sitespeed API app from `sitespeed/`.
+10. `app-swdemo` applies the Shopware demo app from `swdemo/`.
+11. `app-shopmon-staging` applies the Shopmon staging app, Redis, CNPG database
     custom resources, backups, secrets, and routes from `shopmon-staging/`.
-13. `app-wakapi` serves `time.fos.gg` from `apps/wakapi/` using MariaDB
+12. `app-wakapi` serves `time.fos.gg` from `apps/wakapi/` using MariaDB
     in the same namespace and the SES SMTP endpoint.
 
 All current cluster controllers, global config, and apps are now reconciled by
@@ -101,7 +99,6 @@ kustomize build infrastructure/datadog-config
 kustomize build infrastructure/envoy-controller
 kustomize build infrastructure/cnpg-controller
 kustomize build infrastructure/cert-manager-controller
-kustomize build infrastructure/barman-controller
 kustomize build infrastructure/external-secrets-controller
 kustomize build infrastructure/lavinmq-controller
 kustomize build global
@@ -137,7 +134,6 @@ flux reconcile kustomization datadog-config --with-source
 flux reconcile kustomization envoy-controller --with-source
 flux reconcile kustomization cnpg-controller --with-source
 flux reconcile kustomization cert-manager-controller --with-source
-flux reconcile kustomization barman-controller --with-source
 flux reconcile kustomization external-secrets-controller --with-source
 flux reconcile kustomization lavinmq-controller --with-source
 flux reconcile kustomization global-config --with-source

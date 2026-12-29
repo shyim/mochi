@@ -1,14 +1,14 @@
 # Helm values for the CloudNativePG operator release
-# (chart cloudnative-pg v0.28.2, appVersion 1.29.1).
+# (chart cloudnative-pg v0.30.0, appVersion 1.31.0).
 #
 # The operator manages the Postgres `Cluster` in shopmon-staging (see
-# ../shopmon-staging/db.yaml) and its Barman backups to Backblaze B2.
+# ../apps/shopmon/staging/db.yaml). Backups are pg_dump CronJobs, not the operator.
 #
 # Installed cluster-wide (default) so it can watch Clusters in any namespace.
 #
 # Install / upgrade:
 #   helm upgrade --install cnpg \
-#     oci://ghcr.io/cloudnative-pg/charts/cloudnative-pg --version 0.28.2 \
+#     oci://ghcr.io/cloudnative-pg/charts/cloudnative-pg --version 0.30.0 \
 #     -n cnpg-system --create-namespace \
 #     -f global/cloudnative-pg-values.yaml
 #
