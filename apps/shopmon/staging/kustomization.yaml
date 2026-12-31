@@ -12,4 +12,4 @@ resources:
   - httproute-redirect.yaml
 images:
   - name: ghcr.io/friendsofshopware/shopmon
-    newTag: main-1798699274-71ee881 # {"$imagepolicy": "flux-system:shopmon-staging:tag"}
+    newTag: main-1798705824-b16b7e4 # {"$imagepolicy": "flux-system:shopmon-staging:tag"}
