@@ -25,9 +25,10 @@ spec:
             - name: EXTENSIONS
               value: "frosh/tools:*"
             - name: TRUSTED_PROXIES
-              # Behind Envoy Gateway; trust the proxy so Shopware sees the
-              # forwarded client IP / scheme. REMOTE_ADDR mirrors the compose setup.
-              value: "REMOTE_ADDR"
+              # Behind Envoy Gateway (k3s pod CIDRs: 10.42.0.0/16, fd42::/48);
+              # include 127.0.0.1 for Symfony HttpCache subrequests (workaround
+              # until Shopware PR #23505 lands in 6.7.17.x / 6.7.18.0).
+              value: "127.0.0.1,10.42.0.0/16,fd42::/48"
             - name: APP_URL
               value: "https://demo.fos.gg"
           envFrom:
